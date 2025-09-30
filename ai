@@ -1,0 +1,75 @@
+Build me a SaaS app that replicates and improves a high-quality, human-like Text-to-Speech and Speech-to-Text studio similar to ElevenLabs: a web platform offering ultra-realistic AI voice generation, instant and professional voice cloning, dubbing, music and conversational AI features across 32+ languages. The product is a B2C/B2B hybrid audio AI studio that provides web UI, REST API, and SDKs for programmatic integration.
+
+Core features (detailed):
+- Multi-modal TTS engine with selectable voices, 32+ languages, adjustable prosody, speed, pitch, and SSML support.
+- Voice cloning: instant short-sample cloning (Starter) and professional multi-sample cloning (Creator/Pro) with workflows to upload training audio, review clones, and request professional cloning.
+- Studio UI: project-based workspace, multi-track editor, timeline, text editor, import/export audio (mp3, wav, 44.1kHz PCM), batch processing, and version history.
+- Dubbing Studio: video upload, automated lip-sync dubbing, subtitle import (SRT/VTT), per-segment voice assignment, and export with embedded audio.
+- Conversational AI: voice-based chatbots with persistent context and webchat widget for websites.
+- Speech-to-Text: high-accuracy transcription, punctuation, speaker diarization, timestamps, and downloadable transcripts.
+- Music and SFX: royalty-permitted music generation/use for social ads, simple music background mixing tool.
+- Credits & usage accounting: credits system, live usage meters, overage billing, and detailed usage logs.
+- API & SDK: REST API with endpoints for TTS, STT, voice cloning, jobs, webhooks for job completion, and client SDKs (JS, Python).
+- Admin & Team: multi-seat workspaces, seat management, role-based access (Admin, Owner, Editor, Viewer), usage quotas per team/seat.
+- Billing: Stripe integration, invoices, coupon codes, trials, metered usage billing for additional credits, and enterprise billing/PO support.
+- Onboarding & templates: guided onboarding, demo voices, templates for podcasts, audiobooks, ads, and localization pipelines.
+- Security & compliance: data encryption at rest/in transit, DPA, HIPAA BAA option for Enterprise, SSO/SCIM, audit logs, rate limiting, and content moderation tooling.
+
+Pricing tiers (monthly, include key features):
+- Free — $0/month: 10k credits/month, TTS, STT, Studio access (limited), Conversational AI trial, API access with low concurrency, basic onboarding.
+- Starter — $5/month: 30k credits/month, everything in Free + commercial license, instant voice cloning, Dubbing Studio, 20 Studio projects, music use for social/ads.
+- Creator — $11/month: 100k credits/month, everything in Starter + professional voice cloning, usage-based billing for extra credits, higher-quality audio (192 kbps).
+- Pro — $99/month: 500k credits/month, everything in Creator + 44.1kHz PCM API output, higher concurrency, advanced export options, priority email support.
+- Scale — $330/month: 2M credits/month + 3 seats, everything in Pro + multi-seat workspace, team admin controls, elevated concurrency.
+- Business — $1320/month: 11M credits/month + 5 seats, everything in Scale + low-latency TTS pricing, 3 professional voice clones, dedicated support SLA.
+- Enterprise — custom pricing: custom credits & seats, custom DPA/SLAs, BAAs for HIPAA, custom SSO, elevated concurrency, managed dubbing, priority support.
+
+Target audience:
+- Independent creators, podcasters, audiobook producers, indie game/audio developers, YouTubers.
+- SMB marketers and ecommerce founders creating ads and localized content.
+- Agencies and studios needing multi-seat workflows and dubbing.
+- Enterprises requiring compliance, SSO, high concurrency, and custom SLAs.
+
+Unique value proposition:
+- Deliver ultra-human, low-latency TTS and industry-leading voice cloning at scale with an integrated Studio and API — combining consumer simplicity with enterprise-grade controls, compliance options (BAA/HIPAA), and managed dubbing services.
+
+Tech stack to use:
+- Frontend: React + Next.js (server-side rendering for SEO), TailwindCSS for styling, Typescript.
+- Backend: Node.js with Express or Fastify, Typescript.
+- Database: PostgreSQL (primary), Redis for caching and job queues.
+- Media storage & processing: AWS S3 for assets, AWS Lambda or ECS for processing jobs, FFmpeg for audio/video processing, optional GPU nodes for model inference using Kubernetes on AWS EKS.
+- AI inference: deploy models via AWS SageMaker or self-hosted TorchServe/PyTorch with autoscaling inference endpoints; containerized model servers.
+- Payments: Stripe for subscription and metered billing.
+- Hosting/infra: AWS (EKS, RDS, S3), CloudFront CDN, Route53.
+- Observability: Prometheus + Grafana, ELK or Datadog for logs/traces.
+- CI/CD: GitHub Actions, automated testing, IaC with Terraform.
+- Security: TLS, KMS for encryption, WAF, IAM least-privilege, VPC separation.
+
+Best practices (optimized, scalable, secure):
+- Architect for multitenancy with per-tenant quotas and isolated billing, scalable microservices, autoscaling inference clusters, and background job processing for long-running tasks.
+- Use paginated APIs, rate limiting, exponential backoff, and circuit breakers.
+- Implement end-to-end encryption for user media, redact PII in logs, store minimal training data, and provide data retention controls.
+- Enforce automated testing, security scanning, dependency pinning, and CI gating.
+- Optimize cost with spot instances for batch jobs and autoscaling GPU pools for inference.
+
+Authentication, access, and integrations:
+- Authentication: OAuth2 (Google, GitHub, Apple) + email/password login with passwordless magic links option and MFA.
+- Role-based access control: Owner, Admin, Editor, Viewer with seat management and team invites; SSO (SAML/SCIM) for Enterprise.
+- API integrations: REST + OpenAPI spec, API keys per-project, webhooks for job completion and billing events, SDKs (JS, Python), and marketplace integrations (Zapier).
+- Compliance: configurable DPA, ability to enable HIPAA BAA, audit logs, and exportable activity reports.
+
+UX/Flows to build step-by-step:
+1. Landing page with clear messaging, pricing page, public demo voice, and SEO content.
+2. Signup/onboarding: email/OAuth signup, choose plan/trial, quick demo voice generation, guided Studio tour, and billing setup.
+3. Dashboard: usage overview, credits, recent jobs, projects, team management, and billing.
+4. Studio: project creation, text editor, multi-track timeline, import media, assign voices per segment, preview, export, and cloning wizard.
+5. API section: keys, docs, code snippets, sandbox test keys, and webhook config.
+6. Admin console: user management, invoices, logs, usage analytics, and quota controls.
+7. Enterprise onboarding flow: SSO setup, custom terms, and priority support.
+
+Deliverables:
+- Full frontend app (Next.js + Tailwind) with responsive SaaS UI, pricing page, dashboard, Studio, onboarding, and billing pages.
+- Backend API with auth, RBAC, job queue, media processing microservices, and Stripe billing.
+- Deployment scripts, CI/CD pipelines, Terraform IaC, and README for running locally and in AWS.
+
+Make the UI clean and modern SaaS-style with dashboards, pricing page, and onboarding flow.
